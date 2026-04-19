@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>礼拜毯合成</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        .image-container {
+            margin: 10px;
+            text-align: center;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h2 {
+            margin: 10px 0;
+            color: #333;
+        }
+        #result {
+            margin-top: 30px;
+        }
+        canvas {
+            max-width: 100%;
+            height: auto;
+            border: 2px solid #333;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <h1>礼拜毯合成</h1>
+    
+    <div class="image-container">
+        <h2>第一张图片（背景）</h2>
+        <img id="image1" src="https://i.imgur.com/example1.jpg" alt="第一张图片">
+    </div>
+    
+    <div class="image-container">
+        <h2>第二张图片（礼拜毯）</h2>
+        <img id="image2" src="https://i.imgur.com/example2.jpg" alt="第二张图片">
+    </div>
+    
+    <div id="result">
+        <h2>合成结果</h2>
+        <canvas id="canvas"></canvas>
+    </div>
+    
+    <script>
+        // 等待图片加载完成
+        window.onload = function() {
+            const image1 = document.getElementById('image1');
+            const image2 = document.getElementById('image2');
+            const canvas = document.getElementById('canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // 设置画布大小
+            canvas.width = image1.width;
+            canvas.height = image1.height;
+            
+            // 绘制第一张图片（背景）
+            ctx.drawImage(image1, 0, 0);
+            
+            // 调整第二张图片的大小并绘制到画布上
+            // 这里使用简单的叠加方式，实际应用中可能需要更复杂的混合模式
+            const scale = Math.min(canvas.width / image2.width, canvas.height / image2.height);
+            const newWidth = image2.width * scale;
+            const newHeight = image2.height * scale;
+            const x = (canvas.width - newWidth) / 2;
+            const y = (canvas.height - newHeight) / 2;
+            
+            // 使用混合模式，让礼拜毯与背景更好地融合
+            ctx.globalAlpha = 0.9;
+            ctx.drawImage(image2, x, y, newWidth, newHeight);
+        };
+    </script>
+</body>
+</html>

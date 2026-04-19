@@ -1,0 +1,11 @@
+
+requests&gt;=2.31.0
+pyserial&gt;=3.5
+opencv-python&gt;=4.8.0
+Pillow&gt;=10.0.0
+SpeechRecognition&gt;=3.10.0
+pyaudio&gt;=0.2.13
+pygame&gt;=2.5.0
+volcengine-python-sdk&gt;=1.0.0
+librosa&gt;=0.10.0
+numpy&gt;=1.24.0
